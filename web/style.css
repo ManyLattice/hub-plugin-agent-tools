@@ -1,0 +1,24 @@
+.atl { padding: 12px 14px 20px; font-size: 14px; line-height: 1.4; }
+.atl h3 { margin: 0 0 2px; font-size: 16px; }
+.atl-sub { color: var(--muted-foreground, #8e8e93); font-size: 12px; margin-bottom: 8px; }
+.atl-note { font-size: 12px; background: color-mix(in srgb, currentColor 6%, transparent); border-radius: 10px; padding: 8px 10px; margin: 6px 0 4px; }
+.atl-grp { font-size: 12px; color: var(--muted-foreground, #8e8e93); text-transform: uppercase; letter-spacing: .04em; margin: 14px 0 4px; }
+.atl-row { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px solid color-mix(in srgb, currentColor 8%, transparent); }
+.atl-row.atl-wait { opacity: .6; }
+.atl-n { flex: 1; min-width: 0; }
+.atl-n b { font-weight: 500; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.atl-n small { color: var(--muted-foreground, #8e8e93); font-size: 12px; }
+.atl-n small.atl-zero { color: light-dark(#c0392b, #ff6b5b); }
+.atl-risk { font-size: 11px; font-weight: 400; background: light-dark(#fff4e0, #4a3a12); color: light-dark(#8a5a00, #ffd48a); border-radius: 6px; padding: 1px 6px; }
+.atl-sw { appearance: none; flex: none; width: 42px; height: 26px; border: 0; padding: 0; border-radius: 13px; cursor: pointer;
+  background: light-dark(#d1d1d6, #48484a); position: relative; transition: background .15s; }
+.atl-sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 22px; height: 22px; border-radius: 50%;
+  background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / .25); transition: left .15s; }
+.atl-sw.on { background: #34c759; }
+.atl-sw.on::after { left: 18px; }
+.atl-sw:disabled { opacity: .45; cursor: default; }
+.atl-sw:focus-visible { outline: 2px solid var(--ring, #007aff); outline-offset: 2px; }
+.atl-add { margin-top: 14px; }
+.atl-add summary { font-size: 12px; color: var(--muted-foreground, #8e8e93); text-transform: uppercase; letter-spacing: .04em; cursor: pointer; }
+.atl-q { width: 100%; box-sizing: border-box; margin: 8px 0 4px; padding: 6px 10px; border-radius: 8px; font: inherit;
+  border: 1px solid color-mix(in srgb, currentColor 18%, transparent); background: transparent; color: inherit; }
