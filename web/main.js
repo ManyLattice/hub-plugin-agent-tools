@@ -154,8 +154,21 @@ function render(root, snap, ctx) {
   const m = model(tools, snap.catalog || {}, kit);
   const p = parts(root, sess.name);
   const box = document.createDocumentFragment();
-  const h = document.createElement("h3");
-  h.textContent = "Инструменты";
+  const h = document.createElement("div");
+  h.className = "atl-head";
+  const t = document.createElement("h3");
+  t.textContent = "Инструменты";
+  h.append(t);
+  if (ctx.close) {   // ядро не рисует × у панели session.aside: закрывает её сам плагин (ctx.close)
+    const x = document.createElement("button");
+    x.type = "button";
+    x.className = "atl-x";
+    x.textContent = "×";
+    x.title = "Закрыть панель";
+    x.setAttribute("aria-label", "Закрыть панель");
+    x.addEventListener("click", () => ctx.close());
+    h.append(x);
+  }
   const sub = document.createElement("div");
   sub.className = "atl-sub";
   sub.textContent = `Включено ${m.skills.length + m.mcp.length}` + (kit ? ` · за ${DAYS} дней использовано ${m.used}` : "");

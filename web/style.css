@@ -1,5 +1,11 @@
-.atl { padding: 12px 14px 20px; font-size: 14px; line-height: 1.4; }
-.atl h3 { margin: 0 0 2px; font-size: 16px; }
+/* панель - строка сетки .side высотой окна: список прокручивается внутри неё */
+.atl { padding: 12px 14px 20px; font-size: 14px; line-height: 1.4; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.atl-head { display: flex; align-items: center; gap: 8px; margin: 0 0 2px; }
+.atl h3 { margin: 0; font-size: 16px; flex: 1; min-width: 0; }
+.atl-x { flex: none; width: 30px; height: 30px; border: 0; border-radius: 50%; padding: 0; cursor: pointer; font-size: 20px; line-height: 1;
+  color: inherit; background: color-mix(in srgb, currentColor 8%, transparent); }
+.atl-x:hover { background: color-mix(in srgb, currentColor 14%, transparent); }
+.atl-x:focus-visible { outline: 2px solid var(--ring, #007aff); outline-offset: 2px; }
 .atl-sub { color: var(--muted-foreground, #8e8e93); font-size: 12px; margin-bottom: 8px; }
 .atl-note { font-size: 12px; background: color-mix(in srgb, currentColor 6%, transparent); border-radius: 10px; padding: 8px 10px; margin: 6px 0 4px; }
 .atl-grp { font-size: 12px; color: var(--muted-foreground, #8e8e93); text-transform: uppercase; letter-spacing: .04em; margin: 14px 0 4px; }
