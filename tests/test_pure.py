@@ -56,5 +56,13 @@ class Model(unittest.TestCase):
                          [True, True, False])
 
 
+class NoMessages(unittest.TestCase):
+    def test_the_panel_never_writes_to_a_session_in_the_owners_name(self):
+        js = open(os.path.join(HERE, "web", "main.js"), encoding="utf-8").read()
+        self.assertNotIn("hub.send", js)
+        self.assertNotIn("/api/send", js)
+        self.assertIn("hub tools revoke ${sess.name} ${row.id}", js)
+
+
 if __name__ == "__main__":
     unittest.main()

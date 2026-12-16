@@ -1,5 +1,5 @@
 // Панель «Инструменты» справа от открытой сессии: скиллы и MCP сессии с переключателями. Включить - /api/tools/grant,
-// выключить - /api/tools/revoke (ядро, где он есть) или сообщение хаб-сессии от владельца. Нажатие - слово владельца.
+// выключить - /api/tools/revoke (ядро, где он есть), иначе панель показывает команду hub tools revoke. Нажатие - слово владельца.
 import { model, match, timesRu } from "./pure.js";
 
 const FRESH = 30000;
@@ -55,15 +55,8 @@ async function toggle(sess, row, on, snap) {
     text = r.error ? `Не выключил ${row.name}: ${r.error}` : `${row.name} выключен. Сессия перезапустится без него, когда освободится.`;
     if (r.error) busy.delete(key);
   } else {
-    const hubS = (snap.sessions || []).find((s) => s.kind === "hub");
-    if (!hubS) {
-      busy.delete(key);
-      text = `Не выключил ${row.name}: нет хаб-сессии. В терминале: hub tools revoke ${sess.name} ${row.id}`;
-    } else {
-      const r = await hub.send({ session: hubS.name, text: `Сними инструмент ${row.id} с сессии ${sess.name} (кнопка панели «Инструменты»): hub tools revoke ${sess.name} ${row.id}` });
-      text = r.ok ? `Попросил хаб-сессию выключить ${row.name}: это сделает её ход.` : `Не выключил ${row.name}: ${r.error || "хаб не ответил"}`;
-      if (!r.ok) busy.delete(key);
-    }
+    busy.delete(key);
+    text = `Этот хаб пока не умеет выключать со страницы. В терминале: hub tools revoke ${sess.name} ${row.id}`;
   }
   note.set(sess.name, text);
   kits.delete(sess.name);
