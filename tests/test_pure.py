@@ -39,6 +39,15 @@ class Model(unittest.TestCase):
         self.assertEqual([(r["id"], r["count"]) for r in m["mcp"]], [("tiles", 0)])
         self.assertEqual(m["used"], 1)
 
+    def test_calls_by_the_sessions_executors_count_too(self):
+        kit = {**KIT, "used": {**KIT["used"], "executors": {
+            "skill:maps:route": {"tool": 4, "command": 0, "file": 0, "last": 900},
+            "mcp:tiles/get": {"tool": 2, "command": 0, "file": 0, "last": 800}}}}
+        m = self.model(["maps@shop", "tiles"], kit)
+        self.assertEqual([(r["id"], r["count"], r["ex"], r["last"]) for r in m["skills"]], [("maps@shop", 10, 4, 900)])
+        self.assertEqual([(r["id"], r["count"], r["ex"]) for r in m["mcp"]], [("tiles", 2, 2)])
+        self.assertEqual(m["used"], 2)
+
     def test_loaded_but_not_granted_is_everyones_and_the_rest_can_be_added(self):
         m = self.model(["maps@shop"])
         self.assertEqual([r["id"] for r in m["base"]], ["core:hub-base", "tiles"])

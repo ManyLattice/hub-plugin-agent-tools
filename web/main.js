@@ -98,7 +98,9 @@ function line(sess, row, snap, { on, locked, sub }) {
   return r;
 }
 
-const used = (row, kit) => (!kit ? "" : row.count ? `${timesRu(row.count)}, ${when(row.last)}`
+const byWhom = (row) => (!row.ex ? timesRu(row.count) : row.ex === row.count ? `${timesRu(row.count)} у исполнителей`
+  : `${timesRu(row.count)}, из них у исполнителей ${row.ex}`);
+const used = (row, kit) => (!kit ? "" : row.count ? `${byWhom(row)}, ${when(row.last)}`
   : row.last ? `за ${DAYS} дней не использован, последний раз ${when(row.last)}` : "не использован");
 
 function group(title, rows, make) {

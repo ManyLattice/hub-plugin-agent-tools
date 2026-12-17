@@ -12,15 +12,21 @@ function keysOf(id, kind) {
   return (k) => k.startsWith(`skill:${p}:`) || k.startsWith(`mcp:plugin:${p}:`);
 }
 
-export function usage(id, kind, own) {
+function tally(hit, uses) {
   let count = 0, last = 0;
-  const hit = keysOf(id, kind);
-  for (const [k, u] of Object.entries(own || {})) {
+  for (const [k, u] of Object.entries(uses || {})) {
     if (!hit(k)) continue;
     count += calls(u);
     last = Math.max(last, u?.last || 0);
   }
   return { count, last };
+}
+
+// count — вызовы самой сессии и её исполнителей (hub task run), ex — из них у исполнителей
+export function usage(id, kind, own, executors) {
+  const hit = keysOf(id, kind);
+  const a = tally(hit, own), b = tally(hit, executors);
+  return { count: a.count + b.count, ex: b.count, last: Math.max(a.last, b.last) };
 }
 
 function loaded(id, kind, kit) {
@@ -32,12 +38,12 @@ function loaded(id, kind, kit) {
 
 // tools: id сессии; catalog: снимок; kit: ответ /api/session/kit (может быть null, пока не пришёл)
 export function model(tools, catalog, kit) {
-  const own = kit?.used?.own || {};
+  const own = kit?.used?.own || {}, executors = kit?.used?.executors || {};
   const mine = new Set(tools || []);
   const row = (id) => {
     const c = catalog[id] || {};
     const kind = c.kind === "mcp" ? "mcp" : "skill";
-    return { id, name: pluginOf(id), kind, about: c.description || "", risky: (c.risk || []).length > 0, ...usage(id, kind, own) };
+    return { id, name: pluginOf(id), kind, about: c.description || "", risky: (c.risk || []).length > 0, ...usage(id, kind, own, executors) };
   };
   const byName = (a, b) => a.name.localeCompare(b.name);
   const granted = [...mine].map(row).sort((a, b) => b.count - a.count || byName(a, b));
